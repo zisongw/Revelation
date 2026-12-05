@@ -266,21 +266,21 @@
         .note-tag { display: inline-block; font-size: .78rem; font-weight: 600; color: #8c6508; background: #f6efdd; border-left: 3px solid #b8860b; border-radius: .3rem; padding: .25rem .6rem; }
         .abc { font-family: 'Cinzel', serif; font-weight: 700; color: #b8860b; margin-right: .35rem; }
 
-        /* ===== Highlights show only when pointed at =====
-           The card itself (hover / keyboard focus / tap on touch) reveals all of its marks;
-           an element with data-hl-link="key" reveals only the spans marked data-hl="key". */
-        .verse-block mark, .patristic mark { background: transparent; transition: background-color .2s; }
-        .verse-block mark { background-image: none; }
-        .verse-en u, .verse-zh u { text-decoration-color: transparent; transition: text-decoration-color .2s; }
-        .verse-block:hover mark, .verse-block:focus-within mark, .verse-block.hl-show mark,
-        .patristic:hover mark, .patristic:focus-within mark, .patristic.hl-show mark {
+        /* ===== Highlights =====
+           Teaching highlights (plain <mark>/<u>) are always visible.
+           Spans with class "hl-hover" stay hidden until their card is pointed at (hover / keyboard focus / tap),
+           or until a linked diagram element (data-hl-link) is pointed at.
+           Any span with data-hl is lit more strongly while its linked element is pointed at. */
+        .verse-block .hl-hover { transition: background-color .2s, text-decoration-color .2s; }
+        .verse-block mark.hl-hover { background: transparent; }
+        .verse-block u.hl-hover { text-decoration-color: transparent; }
+        .verse-block:hover mark.hl-hover, .verse-block:focus-within mark.hl-hover, .verse-block.hl-show mark.hl-hover {
             background: linear-gradient(transparent 55%, #f3d9a4 55%); }
-        .verse-block:hover u, .verse-block:focus-within u, .verse-block.hl-show u { text-decoration-color: #b8860b; }
-        .verse-block .hl-on, .patristic .hl-on { background: linear-gradient(transparent 50%, #f0c97a 50%) !important; text-decoration-color: #b8860b !important; }
+        .verse-block:hover u.hl-hover, .verse-block:focus-within u.hl-hover, .verse-block.hl-show u.hl-hover { text-decoration-color: #b8860b; }
+        .verse-block .hl-on, .patristic .hl-on { background: linear-gradient(transparent 45%, #f0c97a 45%) !important; text-decoration-color: #b8860b !important; }
         [data-hl-link] { cursor: default; transition: box-shadow .15s; }
         a[data-hl-link] { cursor: pointer; }
         [data-hl-link]:hover { box-shadow: 0 0 0 2px #f0c97a; }
-        @media (hover: none) { .verse-block, .patristic { cursor: pointer; } }
         /* Diagram cards: plain at rest, filled crimson only while pointed at */
         a.trin:hover, a.trin:focus-visible, a.ttl:hover, a.ttl:focus-visible, a.glory-row:hover, a.glory-row:focus-visible { background: #7c1d1d; border-color: #7c1d1d; }
         a.trin:hover .trin-n, a.trin:hover .trin-k, a.trin:focus-visible .trin-n, a.trin:focus-visible .trin-k,
@@ -520,8 +520,8 @@
                     
                 <figure class="verse-block">
                     <div class="vpart"><span class="vtag"><span class="zh">问候 · 1:4–5上</span><span class="en">Greeting · 1:4–5a</span></span>
-                        <blockquote class="verse-en en">John to the seven churches that are in Asia: <mark>Grace to you and peace</mark>, from <u data-hl="father">the One who is and who was and who is to come</u>, and from <u data-hl="spirit">the seven Spirits who are before His throne</u>, and from <u data-hl="son">Jesus Christ</u>, the faithful witness, the firstborn of the dead, and the ruler of the kings of the earth.</blockquote>
-                        <p class="verse-zh zh" data-zh-key="Rev 1:4-5a" data-ver="csb">约翰，致那在亚细亚省的七个教会：<mark>愿恩典与平安</mark>，从<u data-hl="father">今在、昔在、将要来临的那一位</u>，从<u data-hl="spirit">他宝座前的七个灵</u>，从那信实的见证者、死人中首先复活的、地上众君王的元首<u data-hl="son">耶稣基督</u>，临到你们！</p></div>
+                        <blockquote class="verse-en en">John to the seven churches that are in Asia: <mark class="hl-hover">Grace to you and peace</mark>, from <u class="hl-hover" data-hl="father">the One who is and who was and who is to come</u>, and from <u class="hl-hover" data-hl="spirit">the seven Spirits who are before His throne</u>, and from <u class="hl-hover" data-hl="son">Jesus Christ</u>, the faithful witness, the firstborn of the dead, and the ruler of the kings of the earth.</blockquote>
+                        <p class="verse-zh zh" data-zh-key="Rev 1:4-5a" data-ver="csb">约翰，致那在亚细亚省的七个教会：<mark class="hl-hover">愿恩典与平安</mark>，从<u class="hl-hover" data-hl="father">今在、昔在、将要来临的那一位</u>，从<u class="hl-hover" data-hl="spirit">他宝座前的七个灵</u>，从那信实的见证者、死人中首先复活的、地上众君王的元首<u class="hl-hover" data-hl="son">耶稣基督</u>，临到你们！</p></div>
                     <div class="vpart"><span class="vtag"><span class="zh">颂赞 · 1:5下–6</span><span class="en">Doxology · 1:5b–6</span></span>
                         <blockquote class="verse-en en">To Him who loves us and released us from our sins by His blood— and He has made us to be a kingdom, priests to His God and Father—to Him be the glory and the might forever and ever. Amen.</blockquote>
                         <p class="verse-zh zh" data-zh-key="Rev 1:5b-6" data-ver="csb">他爱我们，用自己的血，把我们从我们的罪孽中释放出来，又使我们成为国度，做他父神的祭司。愿荣耀和权能都归于他，直到永永远远！阿们。</p></div>
@@ -627,8 +627,8 @@
                     
                     
                 <figure class="verse-block">
-                    <blockquote class="verse-en en">and from Jesus Christ, <mark data-hl="t1">the faithful witness</mark>, <mark data-hl="t2">the firstborn of the dead</mark>, and <mark data-hl="t3">the ruler of the kings of the earth</mark>.</blockquote>
-                    <p class="verse-zh zh" data-zh-key="Rev 1:5a" data-ver="csb">从那<mark data-hl="t1">信实的见证者</mark>、<mark data-hl="t2">死人中首先复活的</mark>、<mark data-hl="t3">地上众君王的元首</mark>耶稣基督……</p>
+                    <blockquote class="verse-en en">and from Jesus Christ, <mark class="hl-hover" data-hl="t1">the faithful witness</mark>, <mark class="hl-hover" data-hl="t2">the firstborn of the dead</mark>, and <mark class="hl-hover" data-hl="t3">the ruler of the kings of the earth</mark>.</blockquote>
+                    <p class="verse-zh zh" data-zh-key="Rev 1:5a" data-ver="csb">从那<mark class="hl-hover" data-hl="t1">信实的见证者</mark>、<mark class="hl-hover" data-hl="t2">死人中首先复活的</mark>、<mark class="hl-hover" data-hl="t3">地上众君王的元首</mark>耶稣基督……</p>
                     <figcaption>— <span class="sc-pair"><a class="sc-zh" href="https://wd.bible/verse/rev.1.5.csbs" target="_blank" rel="noopener noreferrer" data-cuv-key="Rev 1:5" data-zh-ref="启示录 1:5" data-zh-verse="">启 1:5</a><span class="sc-en"><span class="sc-ref" data-ref="Rev. 1:5"></span></span></span><span class="ver-tag zh" data-ver-for="Rev 1:5a"></span></figcaption>
                 </figure>
                     
@@ -928,7 +928,8 @@
             });
             // Touch screens have no hover: tap a verse card to show / hide its highlights
             if (isTouch) {
-                document.querySelectorAll(".verse-block, .patristic").forEach(function (f) {
+                document.querySelectorAll(".verse-block").forEach(function (f) {
+                    if (!f.querySelector(".hl-hover")) return;
                     f.addEventListener("click", function (e) {
                         if (e.target.closest("a")) return;
                         f.classList.toggle("hl-show");
